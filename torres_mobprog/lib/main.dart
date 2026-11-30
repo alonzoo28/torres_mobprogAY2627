@@ -1,9 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'constants.dart';
 import 'screens/home_screen.dart';
-import 'screens/newsfeed_screen.dart';
 
 void main() {
   runApp(const TorresFacebook());
@@ -21,12 +20,19 @@ class TorresFacebook extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
-          initialRoute: '/home',
-          routes: {
-            '/home': (context) => const HomeScreen(),
-            '/newsfeed': (context) => const NewsFeedScreen(),
-          },
+          title: APP_NAME,
+          theme: ThemeData(
+            primaryColor: FB_PRIMARY,
+            scaffoldBackgroundColor: const Color(0xFFF5F6FA),
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: FB_PRIMARY,
+            ),
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.white,
+              foregroundColor: FB_PRIMARY,
+            ),
+          ),
+          home: const HomeScreen(),
         );
       },
     );

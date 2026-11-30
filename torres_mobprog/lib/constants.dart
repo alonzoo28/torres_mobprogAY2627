@@ -1,5 +1,6 @@
-
 import 'package:flutter/material.dart';
+
+const String APP_NAME = 'TorresConnect';
 
 const Color FB_PRIMARY = Color(0xFF0167F8);
 const Color FB_SECONDARY = Color(0xFF003BB3);

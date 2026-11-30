@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class PostActionButton extends StatelessWidget {
@@ -23,7 +22,10 @@ class PostActionButton extends StatelessWidget {
         icon,
         color: iconColor,
       ),
-      label: Text(label),
+      label: Text(
+        label,
+        style: const TextStyle(color: Colors.grey),
+      ),
     );
   }
 }

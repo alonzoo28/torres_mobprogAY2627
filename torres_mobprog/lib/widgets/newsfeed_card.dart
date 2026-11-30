@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../constants.dart';
 import 'custom_text.dart';
 import 'post_action_button.dart';
@@ -23,7 +23,6 @@ class NewsFeedCard extends StatefulWidget {
     this.hasImage = false,
     this.userAvatar,
     this.postImage,
-
   });
 
   @override
@@ -55,6 +54,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // USER INFORMATION
             Row(
               children: [
                 CircleAvatar(
@@ -63,7 +63,10 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                       ? AssetImage(widget.userAvatar!)
                       : null,
                   child: widget.userAvatar == null
-                      ? Icon(Icons.person, color: FB_DARK_PRIMARY)
+                      ? const Icon(
+                          Icons.person,
+                          color: FB_DARK_PRIMARY,
+                        )
                       : null,
                 ),
                 SizedBox(width: 10.w),
@@ -87,16 +90,20 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                     ],
                   ),
                 ),
-                Icon(Icons.more_horiz),
+                const Icon(Icons.more_horiz),
               ],
             ),
+
             SizedBox(height: 12.h),
+
+            // POST CONTENT
             CustomText(
               text: widget.postContent,
               fontSize: 14.sp,
               color: Colors.black,
             ),
 
+            // OPTIONAL POST IMAGE
             if (widget.hasImage && widget.postImage != null) ...[
               SizedBox(height: 12.h),
               ClipRRect(
@@ -111,6 +118,8 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
             ],
 
             SizedBox(height: 12.h),
+
+            // LIKE COUNT
             Row(
               children: [
                 Icon(
@@ -122,44 +131,44 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
                 Text('$likes'),
               ],
             ),
-            Divider(),
-           Row(
-  mainAxisAlignment: MainAxisAlignment.spaceAround,
-  children: [
-    // LIKE BUTTON WIDGET
-    PostActionButton(
-      icon: isLiked
-          ? Icons.thumb_up
-          : Icons.thumb_up_outlined,
-      label: 'Like',
-      iconColor: isLiked ? FB_PRIMARY : Colors.grey,
-      onPressed: () {
-        setState(() {
-          isLiked = !isLiked;
-          likes += isLiked ? 1 : -1;
-        });
-      },
-    ),
 
-    // COMMENT BUTTON WIDGET
-    PostActionButton(
-      icon: Icons.comment_outlined,
-      label: 'Comment',
-      iconColor: Colors.grey,
-      onPressed: () {},
-    ),
+            const Divider(),
 
-    // SHARE BUTTON
-    TextButton.icon(
-      onPressed: () {},
-      icon: Icon(
-        Icons.share_outlined,
-        color: Colors.grey,
-      ),
-      label: Text('Share'),
-    ),
-  ],
-),
+            // POST ACTION BUTTONS
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                PostActionButton(
+                  icon: isLiked
+                      ? Icons.thumb_up
+                      : Icons.thumb_up_outlined,
+                  label: 'Like',
+                  iconColor: isLiked ? FB_PRIMARY : Colors.grey,
+                  onPressed: () {
+                    setState(() {
+                      isLiked = !isLiked;
+                      likes += isLiked ? 1 : -1;
+                    });
+                  },
+                ),
+
+                PostActionButton(
+                  icon: Icons.comment_outlined,
+                  label: 'Comment',
+                  iconColor: Colors.grey,
+                  onPressed: () {},
+                ),
+
+                PostActionButton(
+                  icon: Icons.share_outlined,
+                  label: 'Share',
+                  iconColor: Colors.grey,
+                  onPressed: () {},
+                ),
+              ],
+            ),
+
+            // COMMENT FIELD
             Container(
               padding: EdgeInsets.symmetric(
                 horizontal: 12.w,
@@ -171,20 +180,26 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.person, color: Colors.grey),
+                  const Icon(
+                    Icons.person,
+                    color: Colors.grey,
+                  ),
                   SizedBox(width: 10.w),
-                  Text(
+                  const Text(
                     'Write a comment...',
                     style: TextStyle(color: Colors.grey),
                   ),
                 ],
               ),
             ),
+
             SizedBox(height: 8.h),
-            Text(
+
+            const Text(
               'View comments',
               style: TextStyle(
                 fontWeight: FontWeight.bold,
+                color: Colors.grey,
               ),
             ),
           ],

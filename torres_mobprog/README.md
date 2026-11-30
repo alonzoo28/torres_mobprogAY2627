@@ -1,23 +1,45 @@
-# torres_mobprog
+## Lab Activity 2: Discussion
 
-A new Flutter project.
+### Managing the Posts and Notifications
 
-During this laboratory activity, I learned how to install and set up Flutter on my computer. First, I downloaded the Flutter SDK version 3.47.9 and extracted it into the C drive. After that, I added Flutter to the environment variables and used the `flutter doctor -v` command to check if everything was installed correctly.
+For the posts, I managed them by creating a list of `NewsFeedCard` widgets inside the `newsfeed_screen.dart` file. Each post has its own username, post content, number of likes, date, and optional image. This made it easier to organize and display multiple posts without creating a separate screen or layout for every post.
 
-One challenge I encountered was that there were multiple Flutter paths in my environment variables. I solved this by prioritizing the latest Flutter SDK path. I also experienced a long Gradle build when I first launched my application on the Android emulator. At first, the emulator was showing an older Flutter application, but after the build finished, my Hello World application successfully appeared.
+I also used the `notification.dart` file to create a model for the notifications. It contains the user's name, notification message, time, optional profile picture, and read status. In `notification_screen.dart`, I used `ListView.builder` to display the 20 sample notifications in a scrollable list. This helped organize the notifications and made the screen easier to manage.
 
-I also learned how to create a Flutter project in Visual Studio Code using the Empty Application template, install the Provider package, and run an application using an Android emulator. I modified the application to display my name after Hello World.
+### Accomplishing the Enhancements
 
-Overall, this activity helped me understand the basic process of setting up Flutter and running a mobile application. In the future, I will make sure to check my Flutter installation, configure my environment variables properly, and verify that my development tools are working before starting a project.
+**Enhancement 1: Dynamic Posts**
 
-Enhancement 1: Adding Profile Pictures
+I added more posts to the newsfeed and assigned different values to each one, including the username, content, likes, and date. I also implemented an optional image feature so that a post can display an image when one is available or show only its text when there is no image.
 
-I added profile pictures to the users by using image assets stored in the assets/images folder. I used the CircleAvatar widget and AssetImage() to display each user's picture beside their name.
+**Enhancement 2: Dynamic AppBar Title**
 
-Enhancement 2: Adding Images to News Feed Posts
+I used a list of page titles and the selected navigation index to change the AppBar title depending on the currently displayed screen. This allows the title to update whenever the user switches between pages.
 
-I integrated images into newsfeed_card.dart by adding a postImage property and using the Image.asset() widget. I also added a hasImage Boolean property to make the image display dynamic. When hasImage is true and an image path is provided, the image appears. Otherwise, the image section is hidden.
+**Enhancement 3: Additional Bottom Navigation Items**
 
-Enhancement 3: Widget-Based Like and Comment Buttons
+I added Friends and Profile to the existing Home and Notifications navigation items. I also used `PageView` so users can switch between the screens by tapping the navigation icons or swiping across the pages.
 
-I created a reusable widget called PostActionButton in a separate Dart file. I used it for the Like and Comment buttons in the news feed. I also maintained the Like functionality, allowing the number of likes to increase or decrease when clicked.
+**Enhancement 4: Application Name**
+
+I changed the application title to TorresConnect by creating an `APP_NAME` constant in the `constants.dart` file and using it in the `MaterialApp` configuration.
+
+**Enhancement 5: Color Palette**
+
+I updated the color palette in `constants.dart` using different shades of blue. By keeping the colors in one file, I can easily change the application's theme without manually updating the colors in every screen and widget.
+
+### Challenges Encountered and Solutions
+
+One of the challenges I encountered was organizing multiple posts and notifications without repeating too much code. I addressed this by using reusable widgets and a notification model, allowing me to provide different information for each item.
+
+Another challenge was displaying images only when they were available. I solved this by using conditional statements in the `NewsFeedCard` widget. This allowed the application to display posts with images and posts without images.
+
+I also encountered issues with some syntax errors in the existing widgets, particularly in the post action buttons and comment section. I addressed these by checking the code and correcting the missing widget structures and parameters.
+
+Another challenge was making the AppBar title and bottom navigation work together. I used a selected index and `PageController` to keep track of the current screen and update the title whenever the user changes pages.
+
+Lastly, I encountered a Gradle timeout while running the application on my Android device. I also tested the application using Google Chrome to avoid depending on the Android build process while checking the interface and functionality.
+
+### Conclusion
+
+Through this activity, I learned how to organize posts and notifications using reusable widgets, lists, and data models. I also gained experience in implementing navigation, conditional image display, and dynamic AppBar titles. Overall, this activity helped me improve my understanding of Flutter and how different widgets can work together to create a functional mobile application.
