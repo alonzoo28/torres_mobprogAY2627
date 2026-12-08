@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -9,14 +9,16 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Alonzo Torres',
           postContent: 'Kapalit palit ba ako?',
           numOfLikes: 999,
+          hasImage: true,
           date: '2 hrs ago',
           userAvatar: 'assets/images/formal_picture.jpg',
+          postImage: 'assets/images/post1.webp',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Shaquille O Neal',
           postContent: 'Shout out Elijah Dacanay 1v1 Tayo, papawis lang!',
           numOfLikes: 1000,
@@ -25,13 +27,13 @@ class NewsFeedScreen extends StatelessWidget {
           userAvatar: 'assets/images/shaq.webp',
           postImage: 'assets/images/shaq1.webp',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Marie Faith Ferrer',
           postContent: 'Enjoying another beautiful day!',
           numOfLikes: 245,
           date: '4 hrs ago',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Justine Flores',
           postContent: 'Small progress is still progress. Keep going!',
           numOfLikes: 189,
@@ -39,13 +41,13 @@ class NewsFeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/formal_picture.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Princess Francisco',
           postContent: 'Good memories with good people.',
           numOfLikes: 356,
           date: '6 hrs ago',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Sven Rain Gamarcha',
           postContent: 'A little break from a busy week.',
           numOfLikes: 120,
@@ -53,20 +55,20 @@ class NewsFeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/shaq1.webp',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Ian Dale Garces',
           postContent: 'Keep learning and keep improving!',
           numOfLikes: 98,
           date: 'Yesterday',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Gelliren Garcia',
           postContent: 'Here is a little update from today.',
           numOfLikes: 432,
           date: 'Yesterday',
           userAvatar: 'assets/images/shaq.webp',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Princess Aizel Gaboy',
           postContent: 'Choose happiness and enjoy the moment.',
           numOfLikes: 276,
@@ -74,7 +76,7 @@ class NewsFeedScreen extends StatelessWidget {
           hasImage: true,
           postImage: 'assets/images/formal_picture.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Alonzo Torres',
           postContent: 'Another day, another opportunity to create something.',
           numOfLikes: 567,

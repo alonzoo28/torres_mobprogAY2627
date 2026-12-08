@@ -2,110 +2,111 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
-import '../notification.dart';
+import '../custom_info.dart';
+import '../widgets/profile_image.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-  static const List<AppNotification> notifications = [
-    AppNotification(
+  static const List<CustomInfo> notifications = [
+    CustomInfo(
       userName: 'Shaquille O Neal',
       message: 'liked your recent post.',
       time: '2 minutes ago',
       userAvatar: 'assets/images/shaq.webp',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Marie Faith Ferrer',
       message: 'commented on your post.',
       time: '10 minutes ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Justine Flores',
       message: 'mentioned you in a comment.',
       time: '25 minutes ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Princess Francisco',
       message: 'liked your photo.',
       time: '1 hour ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Ian Dale Garces',
       message: 'shared your post.',
       time: '2 hours ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Gelliren Garcia',
       message: 'sent you a friend request.',
       time: '3 hours ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Sven Rain Gamarcha',
       message: 'liked your recent post.',
       time: '4 hours ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Princess Aizel Gaboy',
       message: 'commented: "Nice one!"',
       time: '5 hours ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Marie Faith Ferrer',
       message: 'mentioned you in a post.',
       time: 'Yesterday',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Justine Flores',
       message: 'liked your photo.',
       time: 'Yesterday',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Ian Dale Garces',
       message: 'sent you a friend request.',
       time: 'Yesterday',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Gelliren Garcia',
       message: 'commented on your post.',
       time: 'Yesterday',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Shaquille O Neal',
       message: 'shared a memory with you.',
       time: 'Yesterday',
       userAvatar: 'assets/images/shaq.webp',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Princess Francisco',
       message: 'liked your recent post.',
       time: '2 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Sven Rain Gamarcha',
       message: 'mentioned you in a comment.',
       time: '2 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Princess Aizel Gaboy',
       message: 'sent you a friend request.',
       time: '2 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Marie Faith Ferrer',
       message: 'liked your post.',
       time: '3 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Justine Flores',
       message: 'commented on your photo.',
       time: '3 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Ian Dale Garces',
       message: 'shared your post.',
       time: '4 days ago',
     ),
-    AppNotification(
+    CustomInfo(
       userName: 'Gelliren Garcia',
       message: 'liked your recent post.',
       time: '5 days ago',
@@ -133,15 +134,9 @@ class NotificationScreen extends StatelessWidget {
               CircleAvatar(
                 radius: 25.r,
                 backgroundColor: FB_LIGHT_PRIMARY,
-                backgroundImage: notification.userAvatar != null
-                    ? AssetImage(notification.userAvatar!)
-                    : null,
-                child: notification.userAvatar == null
-                    ? const Icon(
-                        Icons.person,
-                        color: FB_DARK_PRIMARY,
-                      )
-                    : null,
+                child: ClipOval(
+                  child: SizedBox(width: 50, height: 50, child: ProfileImage(source: notification.userAvatar)),
+                ),
               ),
               SizedBox(width: 12.w),
               Expanded(
